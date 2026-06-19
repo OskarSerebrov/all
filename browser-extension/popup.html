@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Time Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<div class="header">
+  <span class="header-title">⏱ Time Tracker</span>
+  <button class="btn-icon" id="btn-settings" title="Настройки">⚙</button>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="timer">⏱ Таймер</button>
+  <button class="tab" data-tab="history">📋 История</button>
+</div>
+
+<!-- TAB: Timer -->
+<div class="tab-content active" id="tab-timer">
+  <div class="project-row">
+    <span class="project-label">Проект:</span>
+    <select class="project-select" id="project-select">
+      <option value="">Без проекта</option>
+    </select>
+    <button class="btn-add-project" id="btn-new-project">+ Новый</button>
+  </div>
+
+  <div class="timer-display idle" id="timer-display">
+    <div class="timer-time" id="timer-time">00:00:00</div>
+    <div class="timer-status" id="timer-status">ОЖИДАНИЕ</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box pause-stat">
+      <div class="stat-label">Пауза</div>
+      <div class="stat-value" id="stat-pause">00:00</div>
+    </div>
+    <div class="stat-box total-stat">
+      <div class="stat-label">Итого за день</div>
+      <div class="stat-value" id="stat-total">00:00</div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" id="btn-start">▶ Начать</button>
+    <button class="btn btn-primary" id="btn-pause" style="display:none">⏸ Пауза</button>
+    <button class="btn btn-primary" id="btn-resume" style="display:none">▶ Продолжить</button>
+    <button class="btn btn-stop" id="btn-stop" disabled>■ Стоп</button>
+  </div>
+</div>
+
+<!-- TAB: History -->
+<div class="tab-content" id="tab-history">
+  <div id="history-container"></div>
+
+  <hr class="section-divider">
+  <div class="report-label">Отчёт</div>
+  <div class="period-row">
+    <button class="btn-period active" data-period="today">Сегодня</button>
+    <button class="btn-period" data-period="week">Неделя</button>
+    <button class="btn-period" data-period="all">Всё время</button>
+  </div>
+  <div class="report-row">
+    <select class="report-project-select" id="report-project">
+      <option value="__all__">Все проекты</option>
+    </select>
+    <button class="btn-download" id="btn-download">↓ .md</button>
+  </div>
+</div>
+
+<!-- Modal: Edit/Add Segment -->
+<div class="modal-overlay" id="modal-seg">
+  <div class="modal">
+    <h3 id="modal-seg-title">Редактировать сегмент</h3>
+    <div class="form-group">
+      <label>Тип</label>
+      <select id="seg-type">
+        <option value="work">Работа</option>
+        <option value="pause">Пауза</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Начало (ЧЧ:ММ)</label>
+      <input type="time" id="seg-start">
+    </div>
+    <div class="form-group">
+      <label>Конец (ЧЧ:ММ)</label>
+      <input type="time" id="seg-end">
+    </div>
+    <input type="hidden" id="seg-date">
+    <input type="hidden" id="seg-session-id">
+    <input type="hidden" id="seg-index">
+    <div class="modal-btns">
+      <button class="btn-modal-save" id="btn-seg-save">Сохранить</button>
+      <button class="btn-modal-cancel" id="btn-seg-cancel">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: New project -->
+<div class="modal-overlay" id="modal-project">
+  <div class="modal">
+    <h3>Новый проект</h3>
+    <div class="form-group">
+      <label>Название проекта</label>
+      <input type="text" id="new-project-name" placeholder="Например: Design">
+    </div>
+    <div class="modal-btns">
+      <button class="btn-modal-save" id="btn-project-save">Добавить</button>
+      <button class="btn-modal-cancel" id="btn-project-cancel">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script src="storage.js"></script>
+<script src="report.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
